@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<MenuItems>
+	<MenuItem id="refreshAll">
+		<Name>Refresh All Metro Devices Now</Name>
+		<CallbackMethod>menuRefreshAll</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="toggleDebug">
+		<Name>Toggle Debug Logging</Name>
+		<CallbackMethod>menuToggleDebug</CallbackMethod>
+	</MenuItem>
+</MenuItems>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Events>
+	<Event id="trainDue">
+		<Name>Train Due Within</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu">
+				<Label>Metro device:</Label>
+				<List class="indigo.devices" filter="self"/>
+			</Field>
+			<Field id="minutes" type="textfield" defaultValue="5">
+				<Label>Due within (minutes):</Label>
+			</Field>
+			<Field id="destinationFilter" type="textfield" defaultValue="">
+				<Label>Destination contains:</Label>
+			</Field>
+			<Field id="note" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Fires once per train. Leave destination blank for any train.</Label>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="feedUnavailable">
+		<Name>Live Data Unavailable</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu">
+				<Label>Metro device:</Label>
+				<List class="indigo.devices" filter="self"/>
+			</Field>
+		</ConfigUI>
+	</Event>
+</Events>

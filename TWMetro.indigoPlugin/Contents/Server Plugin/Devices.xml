@@ -1,0 +1,329 @@
+<?xml version="1.0"?>
+<Devices>
+	<Device type="sensor" id="metroPlatform">
+		<Name>Metro Station / Platform</Name>
+		<ConfigUI>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="station" type="menu">
+				<Label>Station:</Label>
+				<List class="self" method="stationList"/>
+				<CallbackMethod>stationChanged</CallbackMethod>
+			</Field>
+			<Field id="platform" type="menu" defaultValue="all">
+				<Label>Platform:</Label>
+				<List class="self" method="platformList" dynamicReload="true"/>
+			</Field>
+			<Field id="destinationFilter" type="textfield" defaultValue="">
+				<Label>Only show trains to:</Label>
+			</Field>
+			<Field id="destNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Optional. Partial match, e.g. "Airport" or "South Shields". Leave blank for all.</Label>
+			</Field>
+			<Field id="numTrains" type="menu" defaultValue="3">
+				<Label>Trains to show:</Label>
+				<List>
+					<Option value="1">1</Option>
+					<Option value="2">2</Option>
+					<Option value="3">3</Option>
+					<Option value="4">4</Option>
+					<Option value="5">5</Option>
+				</List>
+			</Field>
+			<Field id="sep1" type="separator"/>
+			<Field id="updateMode" type="menu" defaultValue="always">
+				<Label>Live updates:</Label>
+				<List>
+					<Option value="always">Always (within active hours)</Option>
+					<Option value="onDemand">On demand (via action)</Option>
+				</List>
+			</Field>
+			<Field id="activeStart" type="textfield" defaultValue="05:30" visibleBindingId="updateMode" visibleBindingValue="always">
+				<Label>Active from (HH:MM):</Label>
+			</Field>
+			<Field id="activeEnd" type="textfield" defaultValue="00:30" visibleBindingId="updateMode" visibleBindingValue="always">
+				<Label>Active until (HH:MM):</Label>
+			</Field>
+			<Field id="hoursNote" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="updateMode" visibleBindingValue="always">
+				<Label>Set both to 00:00 to poll around the clock. Metro runs roughly 05:30 to midnight.</Label>
+			</Field>
+			<Field id="demandNote" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="updateMode" visibleBindingValue="onDemand">
+				<Label>Use the "Start Live Updates" action (e.g. in a leaving-home schedule) to poll for a set number of minutes.</Label>
+			</Field>
+			<Field id="pollInterval" type="textfield" defaultValue="30">
+				<Label>Poll interval (seconds):</Label>
+			</Field>
+			<Field id="pollNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Minimum 20. Countdowns tick locally between polls.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Status</TriggerLabel>
+				<ControlPageLabel>Status</ControlPageLabel>
+			</State>
+			<State id="summary">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Summary</TriggerLabel>
+				<ControlPageLabel>Summary</ControlPageLabel>
+			</State>
+			<State id="stationName">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Station Name</TriggerLabel>
+				<ControlPageLabel>Station</ControlPageLabel>
+			</State>
+			<State id="platformDescription">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Platform Description</TriggerLabel>
+				<ControlPageLabel>Platform</ControlPageLabel>
+			</State>
+			<State id="trainCount">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train Count</TriggerLabel>
+				<ControlPageLabel>Trains Listed</ControlPageLabel>
+			</State>
+			<State id="next1Destination">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Destination</TriggerLabel>
+				<ControlPageLabel>Train 1 Destination</ControlPageLabel>
+			</State>
+			<State id="next1DueIn">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 1 Due In (mins)</TriggerLabel>
+				<ControlPageLabel>Train 1 Due In</ControlPageLabel>
+			</State>
+			<State id="next1DueText">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Due Text</TriggerLabel>
+				<ControlPageLabel>Train 1 Due</ControlPageLabel>
+			</State>
+			<State id="next1Time">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Expected Time</TriggerLabel>
+				<ControlPageLabel>Train 1 Expected</ControlPageLabel>
+			</State>
+			<State id="next1Scheduled">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Scheduled Time</TriggerLabel>
+				<ControlPageLabel>Train 1 Scheduled</ControlPageLabel>
+			</State>
+			<State id="next1DelayMins">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 1 Delay (mins)</TriggerLabel>
+				<ControlPageLabel>Train 1 Delay</ControlPageLabel>
+			</State>
+			<State id="next1Platform">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Platform</TriggerLabel>
+				<ControlPageLabel>Train 1 Platform</ControlPageLabel>
+			</State>
+			<State id="next1LastSeen">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Last Seen</TriggerLabel>
+				<ControlPageLabel>Train 1 Last Seen</ControlPageLabel>
+			</State>
+			<State id="next1Train">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 1 Running Number</TriggerLabel>
+				<ControlPageLabel>Train 1 Number</ControlPageLabel>
+			</State>
+			<State id="next2Destination">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Destination</TriggerLabel>
+				<ControlPageLabel>Train 2 Destination</ControlPageLabel>
+			</State>
+			<State id="next2DueIn">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 2 Due In (mins)</TriggerLabel>
+				<ControlPageLabel>Train 2 Due In</ControlPageLabel>
+			</State>
+			<State id="next2DueText">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Due Text</TriggerLabel>
+				<ControlPageLabel>Train 2 Due</ControlPageLabel>
+			</State>
+			<State id="next2Time">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Expected Time</TriggerLabel>
+				<ControlPageLabel>Train 2 Expected</ControlPageLabel>
+			</State>
+			<State id="next2Scheduled">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Scheduled Time</TriggerLabel>
+				<ControlPageLabel>Train 2 Scheduled</ControlPageLabel>
+			</State>
+			<State id="next2DelayMins">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 2 Delay (mins)</TriggerLabel>
+				<ControlPageLabel>Train 2 Delay</ControlPageLabel>
+			</State>
+			<State id="next2Platform">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Platform</TriggerLabel>
+				<ControlPageLabel>Train 2 Platform</ControlPageLabel>
+			</State>
+			<State id="next2LastSeen">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Last Seen</TriggerLabel>
+				<ControlPageLabel>Train 2 Last Seen</ControlPageLabel>
+			</State>
+			<State id="next2Train">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 2 Running Number</TriggerLabel>
+				<ControlPageLabel>Train 2 Number</ControlPageLabel>
+			</State>
+			<State id="next3Destination">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Destination</TriggerLabel>
+				<ControlPageLabel>Train 3 Destination</ControlPageLabel>
+			</State>
+			<State id="next3DueIn">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 3 Due In (mins)</TriggerLabel>
+				<ControlPageLabel>Train 3 Due In</ControlPageLabel>
+			</State>
+			<State id="next3DueText">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Due Text</TriggerLabel>
+				<ControlPageLabel>Train 3 Due</ControlPageLabel>
+			</State>
+			<State id="next3Time">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Expected Time</TriggerLabel>
+				<ControlPageLabel>Train 3 Expected</ControlPageLabel>
+			</State>
+			<State id="next3Scheduled">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Scheduled Time</TriggerLabel>
+				<ControlPageLabel>Train 3 Scheduled</ControlPageLabel>
+			</State>
+			<State id="next3DelayMins">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 3 Delay (mins)</TriggerLabel>
+				<ControlPageLabel>Train 3 Delay</ControlPageLabel>
+			</State>
+			<State id="next3Platform">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Platform</TriggerLabel>
+				<ControlPageLabel>Train 3 Platform</ControlPageLabel>
+			</State>
+			<State id="next3LastSeen">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Last Seen</TriggerLabel>
+				<ControlPageLabel>Train 3 Last Seen</ControlPageLabel>
+			</State>
+			<State id="next3Train">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 3 Running Number</TriggerLabel>
+				<ControlPageLabel>Train 3 Number</ControlPageLabel>
+			</State>
+			<State id="next4Destination">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Destination</TriggerLabel>
+				<ControlPageLabel>Train 4 Destination</ControlPageLabel>
+			</State>
+			<State id="next4DueIn">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 4 Due In (mins)</TriggerLabel>
+				<ControlPageLabel>Train 4 Due In</ControlPageLabel>
+			</State>
+			<State id="next4DueText">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Due Text</TriggerLabel>
+				<ControlPageLabel>Train 4 Due</ControlPageLabel>
+			</State>
+			<State id="next4Time">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Expected Time</TriggerLabel>
+				<ControlPageLabel>Train 4 Expected</ControlPageLabel>
+			</State>
+			<State id="next4Scheduled">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Scheduled Time</TriggerLabel>
+				<ControlPageLabel>Train 4 Scheduled</ControlPageLabel>
+			</State>
+			<State id="next4DelayMins">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 4 Delay (mins)</TriggerLabel>
+				<ControlPageLabel>Train 4 Delay</ControlPageLabel>
+			</State>
+			<State id="next4Platform">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Platform</TriggerLabel>
+				<ControlPageLabel>Train 4 Platform</ControlPageLabel>
+			</State>
+			<State id="next4LastSeen">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Last Seen</TriggerLabel>
+				<ControlPageLabel>Train 4 Last Seen</ControlPageLabel>
+			</State>
+			<State id="next4Train">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 4 Running Number</TriggerLabel>
+				<ControlPageLabel>Train 4 Number</ControlPageLabel>
+			</State>
+			<State id="next5Destination">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Destination</TriggerLabel>
+				<ControlPageLabel>Train 5 Destination</ControlPageLabel>
+			</State>
+			<State id="next5DueIn">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 5 Due In (mins)</TriggerLabel>
+				<ControlPageLabel>Train 5 Due In</ControlPageLabel>
+			</State>
+			<State id="next5DueText">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Due Text</TriggerLabel>
+				<ControlPageLabel>Train 5 Due</ControlPageLabel>
+			</State>
+			<State id="next5Time">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Expected Time</TriggerLabel>
+				<ControlPageLabel>Train 5 Expected</ControlPageLabel>
+			</State>
+			<State id="next5Scheduled">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Scheduled Time</TriggerLabel>
+				<ControlPageLabel>Train 5 Scheduled</ControlPageLabel>
+			</State>
+			<State id="next5DelayMins">
+				<ValueType>Integer</ValueType>
+				<TriggerLabel>Train 5 Delay (mins)</TriggerLabel>
+				<ControlPageLabel>Train 5 Delay</ControlPageLabel>
+			</State>
+			<State id="next5Platform">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Platform</TriggerLabel>
+				<ControlPageLabel>Train 5 Platform</ControlPageLabel>
+			</State>
+			<State id="next5LastSeen">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Last Seen</TriggerLabel>
+				<ControlPageLabel>Train 5 Last Seen</ControlPageLabel>
+			</State>
+			<State id="next5Train">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Train 5 Running Number</TriggerLabel>
+				<ControlPageLabel>Train 5 Number</ControlPageLabel>
+			</State>
+			<State id="liveUpdatesActive">
+				<ValueType>Boolean</ValueType>
+				<TriggerLabel>Live Updates Active</TriggerLabel>
+				<ControlPageLabel>Live Updates Active</ControlPageLabel>
+			</State>
+			<State id="activeUntil">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Live Updates Active Until</TriggerLabel>
+				<ControlPageLabel>Active Until</ControlPageLabel>
+			</State>
+			<State id="lastUpdate">
+				<ValueType>String</ValueType>
+				<TriggerLabel>Last Update</TriggerLabel>
+				<ControlPageLabel>Last Update</ControlPageLabel>
+			</State>
+		</States>
+	</Device>
+</Devices>

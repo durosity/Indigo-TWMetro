@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<PluginConfig>
+	<Field id="apiBaseUrl" type="textfield" defaultValue="https://metro.hopperelec.co.uk/api/v1">
+		<Label>API base URL:</Label>
+	</Field>
+	<Field id="apiNote" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Live data comes from the community-run Tyne and Wear Metro API proxy, which relays the same Nexus feed used by the Pop app. Not affiliated with Nexus.</Label>
+	</Field>
+	<Field id="sep1" type="separator"/>
+	<Field id="showDebugInfo" type="checkbox" defaultValue="false">
+		<Label>Enable debug logging:</Label>
+	</Field>
+</PluginConfig>

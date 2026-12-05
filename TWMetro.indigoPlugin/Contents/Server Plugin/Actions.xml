@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Actions>
+	<Action id="startLiveUpdates" deviceFilter="self">
+		<Name>Start Live Updates</Name>
+		<CallbackMethod>actionStartLive</CallbackMethod>
+		<ConfigUI>
+			<Field id="minutes" type="textfield" defaultValue="15">
+				<Label>Run for (minutes):</Label>
+			</Field>
+			<Field id="note" type="label" fontSize="small" fontColor="darkgray">
+				<Label>For "On demand" devices. On "Always" devices this just forces an immediate refresh.</Label>
+			</Field>
+		</ConfigUI>
+	</Action>
+	<Action id="stopLiveUpdates" deviceFilter="self">
+		<Name>Stop Live Updates</Name>
+		<CallbackMethod>actionStopLive</CallbackMethod>
+	</Action>
+	<Action id="refreshNow" deviceFilter="self">
+		<Name>Refresh Now</Name>
+		<CallbackMethod>actionRefresh</CallbackMethod>
+	</Action>
+</Actions>
